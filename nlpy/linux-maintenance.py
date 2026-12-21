@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Written by Luki Hackwell <dev.networkluki@gmail.com>
+# Written by Luki Hackwell
 """Interactive Linux package maintenance (Python 3.9+)."""
 
 import argparse

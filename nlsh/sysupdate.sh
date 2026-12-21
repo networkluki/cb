@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Written by Luki Hackwell <dev.networkluki@gmail.com>
+# Written by Luki Hackwell
 #
 # sysupdate.sh - update, upgrade and clean a Linux system.
 #
