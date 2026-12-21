@@ -77,7 +77,8 @@ log "Applying basic daemon defaults..."
 DAEMON_JSON="/etc/docker/daemon.json"
 if [[ -e "${DAEMON_JSON}" ]]; then
     DAEMON_JSON_BACKUP="${DAEMON_JSON}.bak.$(date +%Y%m%d%H%M%S)"
-    cp -a -- "${DAEMON_JSON}" "${DAEMON_JSON_BACKUP}"
+    # -L: if daemon.json is a symlink, back up the target's contents, not the link.
+    cp -L --preserve=all -- "${DAEMON_JSON}" "${DAEMON_JSON_BACKUP}"
     log "Backed up existing ${DAEMON_JSON} to ${DAEMON_JSON_BACKUP}"
 fi
 

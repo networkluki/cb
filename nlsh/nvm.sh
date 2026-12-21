@@ -16,6 +16,16 @@ fi
 # ----------------------------
 export NVM_DIR="$HOME/.nvm"
 
+# nvm refuses to activate while ~/.npmrc sets a custom prefix, so remove a
+# ~/.npm-global prefix before loading nvm (a timestamped backup is kept).
+NPMRC="$HOME/.npmrc"
+if [ -f "$NPMRC" ] && grep -Eq '^[[:space:]]*prefix[[:space:]]*=.*\.npm-global' "$NPMRC"; then
+  NPMRC_BACKUP="$NPMRC.bak.$(date +%Y%m%d%H%M%S)"
+  cp -p -- "$NPMRC" "$NPMRC_BACKUP"
+  log "[*] Removing npm custom prefix from $NPMRC (nvm prefers its own prefix; backup: $NPMRC_BACKUP)..."
+  sed -i -E '/^[[:space:]]*prefix[[:space:]]*=.*\.npm-global/d' "$NPMRC"
+fi
+
 # nvm is not fully nounset-safe in all code paths
 set +u
 # shellcheck disable=SC1090
@@ -51,12 +61,6 @@ log "[*] Applying npm defaults..."
 npm config set fund false
 npm config set audit true
 npm config set save-prefix '~'
-
-# Ensure we are NOT using a custom prefix with nvm (avoid conflicts)
-if npm config get prefix 2>/dev/null | grep -q "\.npm-global"; then
-  log "[*] Removing npm custom prefix (nvm prefers its own prefix)..."
-  npm config delete prefix || true
-fi
 
 # ----------------------------
 # Verification
