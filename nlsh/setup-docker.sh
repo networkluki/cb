@@ -63,7 +63,7 @@ else
     groupadd docker
 fi
 
-if id "${CURRENT_USER}" | grep -q docker; then
+if [[ " $(id -nG "${CURRENT_USER}") " == *" docker "* ]]; then
     log "User already in docker group."
 else
     log "Adding ${CURRENT_USER} to docker group..."
