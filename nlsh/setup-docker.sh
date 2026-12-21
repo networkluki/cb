@@ -74,7 +74,15 @@ fi
 # ===== BASIC HARDENING =====
 log "Applying basic daemon defaults..."
 
-cat >/etc/docker/daemon.json <<'EOF'
+DAEMON_JSON="/etc/docker/daemon.json"
+if [[ -e "${DAEMON_JSON}" ]]; then
+    DAEMON_JSON_BACKUP="${DAEMON_JSON}.bak.$(date +%Y%m%d%H%M%S)"
+    # -L: if daemon.json is a symlink, back up the target's contents, not the link.
+    cp -L --preserve=all -- "${DAEMON_JSON}" "${DAEMON_JSON_BACKUP}"
+    log "Backed up existing ${DAEMON_JSON} to ${DAEMON_JSON_BACKUP}"
+fi
+
+cat >"${DAEMON_JSON}" <<'EOF'
 {
   "log-driver": "json-file",
   "log-opts": {
